@@ -61,3 +61,6 @@ print(not 20<18)
 print(not 3<2 or 5>3 and 4>6)
 print(not False or True and False)
 print(not 1<2 and 3==3 or 6>3)
+a=True
+b=False
+print(a and b)
