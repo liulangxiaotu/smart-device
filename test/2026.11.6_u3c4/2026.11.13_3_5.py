@@ -64,3 +64,8 @@ print(not 1<2 and 3==3 or 6>3)
 a=True
 b=False
 print(a and b)
+print(3>2 or 4<5)
+print(3<=5 and 7>=9)
+c=True
+print(not a and b or c)
+print(1<2 and 2<3 or 4>5)
