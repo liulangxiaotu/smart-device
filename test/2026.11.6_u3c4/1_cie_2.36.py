@@ -17,8 +17,8 @@ turtle.circle(90, 180)
 turtle.goto(10, 0)
 turtle.end_fill()
 
-# class i:
-#     ...
+class i:
+    ...
 
-turtle.hideturtle()
+turtle.hideturtle(i)
 turtle.done()
