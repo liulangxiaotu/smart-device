@@ -34,3 +34,12 @@ if practice_count > 3 or total_practice_hours > 6:
         print('你的总实践时长超过了6小时')
 else:
     print('两项都没有满足，不符合志愿先锋评选条件')
+print(3>2 or 4<5)
+# 时长
+time = 0
+
+# 次数
+total = 0
+
+# 计算结果
+print(total > 3 or time > 6)
