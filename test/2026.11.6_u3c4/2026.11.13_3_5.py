@@ -46,3 +46,16 @@ print(total > 3 or time > 6)
 print(6>5 or 6>3)
 print(3==4 or 8>3)
 print(1>3 or 3>6)
+print(not 2>3)
+# 数字
+num = 0
+
+
+# 打印结果
+print(not num > 2)
+
+print(not 2>3)
+print(not 4>3)
+print(not 24>23)
+print(not 20<18)
+print(not 3<2 or 5>3 and 4>6)
