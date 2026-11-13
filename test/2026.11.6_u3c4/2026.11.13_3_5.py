@@ -20,3 +20,17 @@ print(age > 12 and height > 140)
 print(1<2 and 2<3)
 print(2==6 and 9>7)
 print(2>5 and 6>9)
+print(3>2 or 4<5)
+
+# 志愿先锋评选：实践次数超过 3 次，或者总实践时长超过 6 小时
+practice_count = int(input('请输入实践次数:'))
+total_practice_hours = float(input('请输入总实践时长（小时）:'))
+
+if practice_count > 3 or total_practice_hours > 6:
+    print('符合志愿先锋评选条件')
+    if practice_count > 3:
+        print('你的实践次数超过了三次')
+    if total_practice_hours > 6:
+        print('你的总实践时长超过了6小时')
+else:
+    print('两项都没有满足，不符合志愿先锋评选条件')
