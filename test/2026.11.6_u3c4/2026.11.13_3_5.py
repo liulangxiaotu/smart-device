@@ -43,3 +43,6 @@ total = 0
 
 # 计算结果
 print(total > 3 or time > 6)
+print(6>5 or 6>3)
+print(3==4 or 8>3)
+print(1>3 or 3>6)
