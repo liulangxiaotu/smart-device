@@ -45,3 +45,37 @@ print(eval('3') + 1)
 print(eval('2 + 1'))
 print(not True)
 print(1 or 55)
+a=6
+b=3
+print(a%b)
+length = int(input("长方形的长是:"))
+width = int(input("长方形的宽是:"))
+perimeter = 2 * (length + width)
+print("长方形的周长为:" + str(perimeter))
+
+import turtle
+
+turtle.setup(width=800, height=600)
+turtle.pensize(5)
+turtle.speed(0)
+
+# 外圆和内部的两段半圆弧。
+turtle.circle(120)
+turtle.circle(60, -180)
+turtle.circle(-60, -180)
+
+# 下方小圆。
+turtle.penup()
+turtle.goto(0, 40)
+turtle.pendown()
+turtle.circle(20)
+
+# 上方小圆。
+turtle.penup()
+turtle.goto(0, 160)
+turtle.pendown()
+turtle.circle(20)
+
+turtle.hideturtle()
+turtle.done()
+print(int(3.9999))

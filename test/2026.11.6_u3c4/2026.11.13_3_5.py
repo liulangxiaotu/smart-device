@@ -1,3 +1,4 @@
+print(3<5 and 7>9)
 age = int(input('请输入年龄:'))
 height_cm = int(input('请输入身高（厘米）:'))
 
@@ -7,3 +8,4 @@ elif age < 12 and height_cm < 140:
     print('两项都没有满足，不能乘坐过山车')
 else:
     print('有一项没有满足，不能乘坐过山车')
+print(3<5 and 7>9)

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>BluetoothScanner</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.senju.bluetooth-scanner</string>
+	<key>CFBundleName</key>
+	<string>BluetoothScanner</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>森居蓝牙管家需要使用蓝牙来扫描附近设备。</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>森居蓝牙管家需要使用蓝牙来扫描附近设备。</string>
+</dict>
+</plist>

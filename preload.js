@@ -6,6 +6,9 @@ contextBridge.exposeInMainWorld("smartHomeBridge", {
   onBluetoothDevices(callback) {
     ipcRenderer.on("bluetooth-device-list", (_event, devices) => callback(devices));
   },
+  onWindowLayoutChanging(callback) {
+    ipcRenderer.on("window-layout-changing", callback);
+  },
   selectBluetoothDevice(deviceId) {
     ipcRenderer.send("select-bluetooth-device", deviceId);
   },
@@ -18,11 +21,29 @@ contextBridge.exposeInMainWorld("smartHomeBridge", {
   getSystemBluetoothDevices() {
     return ipcRenderer.invoke("get-system-bluetooth-devices");
   },
-  openBluetoothSettings() {
-    return ipcRenderer.invoke("open-bluetooth-settings");
+  scanNearbyBluetoothDevices() {
+    return ipcRenderer.invoke("scan-nearby-bluetooth-devices");
   },
-  openSoundOutputSettings() {
-    return ipcRenderer.invoke("open-sound-output-settings");
+  connectSystemBluetoothDevice(address) {
+    return ipcRenderer.invoke("connect-system-bluetooth-device", address);
+  },
+  getBluetoothPower() {
+    return ipcRenderer.invoke("get-bluetooth-power");
+  },
+  setBluetoothPower(enabled) {
+    return ipcRenderer.invoke("set-bluetooth-power", enabled);
+  },
+  snapWindowHalfScreen() {
+    return ipcRenderer.invoke("snap-window-half-screen");
+  },
+  applyWindowLayout(layout) {
+    return ipcRenderer.invoke("apply-window-layout", layout);
+  },
+  restoreWindowLayout() {
+    return ipcRenderer.invoke("restore-window-layout");
+  },
+  triggerSystemSplitView() {
+    return ipcRenderer.invoke("trigger-system-split-view");
   }
 });
 
