@@ -17,3 +17,6 @@ height = 0
 
 # 计算结果
 print(age > 12 and height > 140)
+print(1<2 and 2<3)
+print(2==6 and 9>7)
+print(2>5 and 6>9)
