@@ -9,3 +9,11 @@ elif age < 12 and height_cm < 140:
 else:
     print('有一项没有满足，不能乘坐过山车')
 print(3<5 and 7>9)
+# 年龄
+age = 0
+
+# 身高
+height = 0
+
+# 计算结果
+print(age > 12 and height > 140)
