@@ -4,3 +4,6 @@ node_modules/
 npm-debug.log*
 .codex/
 smart-home-bluetooth-manager.bundle
+
+# test/metro-simulator 是独立的 git 仓库（没有远端地址），不按子模块提交
+test/metro-simulator/
