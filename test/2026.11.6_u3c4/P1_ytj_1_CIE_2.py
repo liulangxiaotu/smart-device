@@ -26,7 +26,7 @@ def main():
     # 背景图用「脚本所在目录」拼成绝对路径，
     # 这样不管从哪个目录运行脚本都能找到图片。
     bgpic_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                              'a026_u3_c6_turtle_preview.png')
+                              '.png')
 
     turtle.shape('turtle')
     if os.path.exists(bgpic_path):
