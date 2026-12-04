@@ -1,9 +1,13 @@
-x = int(input("请输入一个三位数："))
+# ls1.py：三位数拆分、turtle 画图、print 输出与简单计算练习。
+
+# ---------- 三位数拆分 ----------
+x = int(input('请输入一个三位数：'))
 a = x // 100
 b = x % 100 // 10
 c = x % 10
-print('百：',a,'十：',b,'个：',c)
+print('百：', a, '十：', b, '个：', c)
 
+# ---------- turtle 画正方形和圆 ----------
 import turtle
 
 turtle.setup(width=800, height=600)
@@ -23,13 +27,14 @@ for i in range(3):
 
 turtle.done()
 
+# ---------- print 与变量小练习 ----------
 print(100)
 a = 100
 b = '分'
-print(a,b)
+print(a, b)
 print(100 + 60 + 30)
 print('I\'m Niko')
-print(1, end = ' ')
+print(1, end=' ')
 print(2)
 n = input()
 print(n)
@@ -45,14 +50,17 @@ print(eval('3') + 1)
 print(eval('2 + 1'))
 print(not True)
 print(1 or 55)
-a=6
-b=3
-print(a%b)
-length = int(input("长方形的长是:"))
-width = int(input("长方形的宽是:"))
-perimeter = 2 * (length + width)
-print("长方形的周长为:" + str(perimeter))
+a = 6
+b = 3
+print(a % b)
 
+# ---------- 长方形周长 ----------
+length = int(input('长方形的长是:'))
+width = int(input('长方形的宽是:'))
+perimeter = 2 * (length + width)
+print('长方形的周长为:' + str(perimeter))
+
+# ---------- turtle 图形练习 ----------
 import turtle
 
 turtle.setup(width=800, height=600)
@@ -78,4 +86,6 @@ turtle.circle(20)
 
 turtle.hideturtle()
 turtle.done()
+
+# ---------- 取整练习 ----------
 print(int(3.9999))

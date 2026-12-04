@@ -1,3 +1,4 @@
+# 绘制 D 形图形：先画坐标轴，再用一条红色竖线和一个蓝色半圆拼出字母 D。
 import turtle
 
 
@@ -7,6 +8,7 @@ def draw_axes():
     axes.speed(0)
     axes.pensize(1)
     axes.pencolor("black")
+    # 依次画横轴和纵轴，再在正方向末端盖一个三角形箭头。
     for start, end, heading in [
         ((-280, 0), (280, 0), 0),
         ((0, -280), (0, 280), 90),
