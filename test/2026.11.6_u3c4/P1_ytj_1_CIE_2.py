@@ -53,18 +53,3 @@ if __name__ == '__main__':
             turtle.bye()   # 把残留的窗口收干净
         except Exception:
             pass
-
-import turtle
-
-
-turtle.shape('turtle')
-turtle.bgpic('地图.png') 
-turtle.setup(900,640,20,100)
-# ——————————————————————————————
-#【你需要在这里编写代码】
-turtle.forward(200)
-turtle.right(90)
-turtle.forward(200)
-turtle.backward(200)
-# ------------------------------
-turtle.done()
