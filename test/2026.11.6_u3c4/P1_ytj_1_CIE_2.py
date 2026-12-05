@@ -63,8 +63,12 @@ def main():
     
     # ——————————————————————————————
     #【你需要在这里编写代码】
-    # 原来是一串重复的「前进 150 → 右转 90」（相当于写 5 行），
-    # 用循环收起来，画出来的路线完全一样。
+    turtle.forward(150)
+    turtle.right(90)
+    turtle.forward(150)
+    turtle.right(90)
+    turtle.forward(150)
+    # 上面 5 行用循环写，跑出来的路线一样
     for _ in range(3):
         turtle.forward(150)
         turtle.right(90)
