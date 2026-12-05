@@ -13,3 +13,5 @@ t2.goto(0, -100)        # t2 移到 (0, -100)
 t2.forward(100)         # t2 前进 100
 
 turtle.done()
+
+print('探索完成')

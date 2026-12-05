@@ -3,3 +3,5 @@ import turtle
 
 turtle.forward(100)     # 前进 100 像素
 turtle.done()
+
+print('探索完成')

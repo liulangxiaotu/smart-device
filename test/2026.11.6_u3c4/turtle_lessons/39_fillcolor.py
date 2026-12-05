@@ -8,3 +8,5 @@ for i in range(4):
     turtle.left(90)
 turtle.end_fill()
 turtle.done()
+
+print('探索完成')

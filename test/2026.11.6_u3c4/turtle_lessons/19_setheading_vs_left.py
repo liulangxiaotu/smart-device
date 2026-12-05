@@ -4,3 +4,5 @@ import turtle
 turtle.left(90)
 turtle.setheading(225)  # 朝向仍是 225 度
 turtle.done()
+
+print('探索完成')

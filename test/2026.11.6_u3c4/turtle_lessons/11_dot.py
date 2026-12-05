@@ -3,3 +3,5 @@ import turtle
 
 turtle.dot(50)          # 直径 50 的圆点
 turtle.done()
+
+print('探索完成')

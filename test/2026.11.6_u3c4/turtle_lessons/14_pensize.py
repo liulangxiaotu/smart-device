@@ -4,3 +4,5 @@ import turtle
 turtle.pensize(10)      # 粗细 10
 turtle.forward(100)     # 前进 100
 turtle.done()
+
+print('探索完成')

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>turtle 拖拽配对</title>
+<style>
+  :root{
+    --bg: #fbf4e6;
+    --ink: #8a8175;
+    --chip-ink: #4b4852;
+    --line: #eadfcd;
+    --ok: #8cc63f;
+    --ok-dark: #6fa329;
+    --bad: #e2563b;
+    --orange: #f2810d;
+    --orange-dark: #c2650a;
+  }
+  *{ box-sizing: border-box; }
+  html, body{ height: 100%; }
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Yuanti SC", "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+  }
+
+  .app{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 36px 56px 30px;
+  }
+
+  .stage{
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) 372px 300px;
+    column-gap: clamp(24px, 5vw, 80px);
+    row-gap: 20px;
+    align-items: center;
+    max-width: 1480px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .question{
+    height: 96px;
+    display: flex;
+    align-items: center;
+    font-size: clamp(26px, 2.5vw, 42px);
+    color: var(--ink);
+    letter-spacing: .5px;
+  }
+
+  .slot{
+    height: 96px;
+    width: 100%;
+    border-radius: 20px;
+    background: #fdf7ec;
+    border: 3px solid var(--line);
+    box-shadow: inset 0 3px 8px rgba(150, 125, 85, .06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    transition: border-color .18s, background .18s, transform .18s;
+  }
+  .slot.over{
+    border-color: #cbb99c;
+    background: #fffaf0;
+    transform: scale(1.02);
+  }
+  .slot.missing{
+    border-color: var(--bad);
+    animation: pulse .45s ease-in-out 2;
+  }
+  @keyframes pulse{
+    0%, 100%{ box-shadow: inset 0 3px 8px rgba(150,125,85,.06); }
+    50%{ box-shadow: 0 0 0 6px rgba(226, 86, 59, .18); }
+  }
+
+  .tray{
+    grid-column: 3;
+    grid-row: 1 / 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .chip{
+    width: 100%;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 18px;
+    color: var(--chip-ink);
+    font-size: clamp(22px, 2.1vw, 34px);
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: grab;
+    touch-action: none;
+    box-shadow: 0 5px 0 #e9dfd0, 0 10px 18px rgba(120, 100, 70, .08);
+    transition: transform .15s, box-shadow .15s, background .25s, color .25s;
+  }
+  .chip:hover{ transform: translateY(-2px); }
+  .chip:active{ cursor: grabbing; }
+  .chip.ghost{ visibility: hidden; }
+  .chip.ok{
+    background: var(--ok);
+    color: #2f3a12;
+    box-shadow: 0 5px 0 var(--ok-dark), 0 10px 18px rgba(110, 160, 40, .25);
+    cursor: default;
+  }
+  .chip.bad{
+    background: var(--bad);
+    color: #fff;
+    box-shadow: 0 5px 0 #b03b25, 0 10px 18px rgba(200, 70, 40, .25);
+    animation: shake .36s ease-in-out;
+  }
+  @keyframes shake{
+    0%, 100%{ transform: translateX(0); }
+    20%{ transform: translateX(-7px); }
+    45%{ transform: translateX(6px); }
+    70%{ transform: translateX(-4px); }
+    90%{ transform: translateX(2px); }
+  }
+
+  .clone{
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+    transform-origin: top left;
+    margin: 0;
+  }
+
+  .slot .chip{ height: 100%; }
+
+  .actions{
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) 372px 300px;
+    column-gap: clamp(24px, 5vw, 80px);
+    max-width: 1480px;
+    width: 100%;
+    margin: 30px auto 0;
+    align-items: center;
+  }
+  .btn{
+    font: inherit;
+    font-size: clamp(22px, 1.9vw, 30px);
+    letter-spacing: 2px;
+    border: 0;
+    border-radius: 16px;
+    padding: 14px 0;
+    width: 190px;
+    cursor: pointer;
+    color: #4a2a08;
+    transition: transform .08s, box-shadow .08s, filter .15s;
+  }
+  .btn:hover{ filter: brightness(1.04); }
+  .btn:active{ transform: translateY(4px); box-shadow: none !important; }
+  .btn.reset{
+    justify-self: center;
+    background: var(--orange);
+    box-shadow: 0 6px 0 var(--orange-dark);
+  }
+  .btn.check{
+    justify-self: center;
+    background: var(--ok);
+    color: #31400f;
+    box-shadow: 0 6px 0 var(--ok-dark);
+  }
+
+  .toast{
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 20px);
+    padding: 12px 30px;
+    border-radius: 999px;
+    background: #4b4852;
+    color: #fff;
+    font-size: 22px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+  }
+  .toast.show{ opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+  <div class="app">
+    <main class="stage" id="stage">
+      <div class="tray" id="tray"></div>
+    </main>
+    <div class="actions">
+      <button class="btn reset" id="reset" type="button">重置</button>
+      <button class="btn check" id="check" type="button">检查</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- 题目 / 选项 ---------------- */
+  var QUESTIONS = [
+    { text: "绘制用的库是", answer: "turtle库" },
+    { text: "turtle.left( )", answer: "左转" },
+    { text: "turtle.right( )", answer: "右转" },
+    { text: "turtle.forward( )", answer: "前进" },
+    { text: "turtle.backward( )", answer: "后退" }
+  ];
+
+  // 顺序就是右侧托盘里的初始顺序；pygame 是干扰项
+  var CHIPS = ["turtle库", "pygame库", "前进", "后退", "右转", "左转"];
+
+  /* ---------------- 状态 ---------------- */
+  var placed = new Array(QUESTIONS.length).fill(null); // 每个框里放的词
+  var status = {};                                     // 词 -> "ok" / "bad"
+  var busy = false;
+
+  var stage = document.getElementById("stage");
+  var tray = document.getElementById("tray");
+  var toastEl = document.getElementById("toast");
+
+  /* ---------------- 声音 ---------------- */
+  var audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  }
+  function tone(freq, delay, dur, type, vol) {
+    if (!audioCtx) return;
+    var t = audioCtx.currentTime + delay;
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = type || "square";
+    osc.frequency.value = freq;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(vol || 0.07, t + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+  function beepWrong(times) {
+    ensureAudio();
+    for (var i = 0; i < (times || 2); i++) {
+      tone(280, i * 0.17, 0.12, "square", 0.06);
+      tone(200, i * 0.17, 0.12, "square", 0.05);
+    }
+  }
+  function chimeGood() {
+    ensureAudio();
+    tone(660, 0.00, 0.14, "sine", 0.07);
+    tone(880, 0.12, 0.16, "sine", 0.07);
+    tone(1046, 0.26, 0.26, "sine", 0.07);
+  }
+
+  /* ---------------- 渲染 ---------------- */
+  function makeChip(word) {
+    var el = document.createElement("div");
+    el.className = "chip";
+    el.dataset.word = word;
+    el.textContent = word;
+    if (status[word]) el.classList.add(status[word]);
+    return el;
+  }
+
+  function slotIndexOf(word) {
+    for (var i = 0; i < placed.length; i++) if (placed[i] === word) return i;
+    return -1;
+  }
+
+  function render() {
+    // 题目 + 方框
+    QUESTIONS.forEach(function (q, i) {
+      var qEl = document.getElementById("q" + i);
+      if (!qEl) {
+        qEl = document.createElement("div");
+        qEl.className = "question";
+        qEl.id = "q" + i;
+        qEl.textContent = q.text;
+        stage.appendChild(qEl);
+      }
+
+      var slot = document.getElementById("slot" + i);
+      if (!slot) {
+        slot = document.createElement("div");
+        slot.className = "slot";
+        slot.id = "slot" + i;
+        slot.dataset.slot = i;
+        stage.appendChild(slot);
+      }
+      slot.classList.remove("missing");
+      slot.innerHTML = "";
+      var word = placed[i];
+      if (word) {
+        var chip = makeChip(word);
+        chip.dataset.inSlot = i;
+        slot.appendChild(chip);
+      }
+    });
+
+    // 右侧托盘：还没放进去的词，按固定顺序排
+    tray.innerHTML = "";
+    CHIPS.forEach(function (word) {
+      if (slotIndexOf(word) === -1) tray.appendChild(makeChip(word));
+    });
+  }
+
+  /* ---------------- 拖动 ---------------- */
+  var drag = null;
+
+  function hitSlot(x, y) {
+    var slots = document.querySelectorAll(".slot");
+    for (var i = 0; i < slots.length; i++) {
+      var r = slots[i].getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return slots[i];
+    }
+    return null;
+  }
+
+  function clearHover() {
+    document.querySelectorAll(".slot.over").forEach(function (s) {
+      s.classList.remove("over");
+    });
+  }
+
+  function onPointerDown(e) {
+    if (busy) return;
+    var chip = e.target.closest ? e.target.closest(".chip") : null;
+    if (!chip || chip.classList.contains("ok")) return;
+
+    e.preventDefault();
+    var rect = chip.getBoundingClientRect();
+    var clone = chip.cloneNode(true);
+    clone.classList.remove("ghost");
+    clone.classList.add("clone");
+    clone.style.left = rect.left + "px";
+    clone.style.top = rect.top + "px";
+    clone.style.width = rect.width + "px";
+    clone.style.height = rect.height + "px";
+    document.body.appendChild(clone);
+    chip.classList.add("ghost");
+
+    drag = {
+      word: chip.dataset.word,
+      fromSlot: chip.dataset.inSlot === undefined ? -1 : Number(chip.dataset.inSlot),
+      rect: rect,
+      clone: clone,
+      dx: e.clientX - rect.left,
+      dy: e.clientY - rect.top
+    };
+
+    document.addEventListener("pointermove", onPointerMove);
+    document.addEventListener("pointerup", onPointerUp, { once: true });
+    document.addEventListener("pointercancel", onPointerUp, { once: true });
+  }
+
+  function onPointerMove(e) {
+    if (!drag) return;
+    drag.clone.style.left = (e.clientX - drag.dx) + "px";
+    drag.clone.style.top = (e.clientY - drag.dy) + "px";
+    clearHover();
+    var slot = hitSlot(e.clientX, e.clientY);
+    if (slot) slot.classList.add("over");
+  }
+
+  function flyTo(clone, target, done) {
+    var from = clone.getBoundingClientRect();
+    var dx = target.left - from.left;
+    var dy = target.top - from.top;
+    var sx = target.width / from.width;
+    var sy = target.height / from.height;
+    var anim = clone.animate(
+      [
+        { transform: "translate(0,0) scale(1,1)" },
+        { transform: "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")" }
+      ],
+      { duration: 170, easing: "cubic-bezier(.2,.7,.3,1)" }
+    );
+    anim.onfinish = function () {
+      clone.remove();
+      done && done();
+    };
+  }
+
+  function onPointerUp(e) {
+    if (!drag) return;
+    document.removeEventListener("pointermove", onPointerMove);
+    clearHover();
+
+    var slot = hitSlot(e.clientX, e.clientY);
+    var clone = drag.clone;
+    var word = drag.word;
+    var targetRect;
+
+    if (slot) {
+      var idx = Number(slot.dataset.slot);
+      // 这个位置原来的词先放回托盘
+      var old = placed[idx];
+      if (old) delete status[old];
+      placed[idx] = word;
+      delete status[word];
+      targetRect = slot.getBoundingClientRect();
+      targetRect = { left: targetRect.left + 8, top: targetRect.top + 8,
+                     width: targetRect.width - 16, height: targetRect.height - 16 };
+    } else {
+      targetRect = drag.rect;
+    }
+
+    var saved = drag;
+    drag = null;
+    flyTo(clone, targetRect, function () {
+      render();
+      // 拖到空白处时，词自然回到托盘
+    });
+    void saved;
+  }
+
+  stage.addEventListener("pointerdown", onPointerDown);
+
+  /* ---------------- 检查 / 重置 ---------------- */
+  function showToast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 1600);
+  }
+
+  function check() {
+    if (busy) return;
+    var anyEmpty = false;
+    var anyWrong = false;
+
+    QUESTIONS.forEach(function (q, i) {
+      var word = placed[i];
+      if (!word) { anyEmpty = true; return; }
+      if (word === q.answer) status[word] = "ok";
+      else { status[word] = "bad"; anyWrong = true; }
+    });
+
+    render();
+
+    if (anyEmpty) {
+      document.querySelectorAll(".slot").forEach(function (slot, i) {
+        if (!placed[i]) {
+          slot.classList.remove("missing");
+          void slot.offsetWidth;
+          slot.classList.add("missing");
+        }
+      });
+      beepWrong(1);
+      showToast("还有空格没放满");
+    }
+
+    if (anyWrong) {
+      beepWrong(2);
+      busy = true;
+      setTimeout(function () {
+        var returned = false;
+        for (var i = 0; i < placed.length; i++) {
+          if (placed[i] && status[placed[i]] === "bad") {
+            delete status[placed[i]];
+            placed[i] = null;
+            returned = true;
+          }
+        }
+        busy = false;
+        if (returned) render();
+      }, 950);
+    }
+
+    if (!anyEmpty && !anyWrong) {
+      chimeGood();
+      showToast("全部正确！");
+    }
+  }
+
+  function reset() {
+    busy = false;
+    placed = new Array(QUESTIONS.length).fill(null);
+    status = {};
+    drag = null;
+    document.querySelectorAll(".chip.clone").forEach(function (c) { c.remove(); });
+    render();
+  }
+
+  document.getElementById("check").addEventListener("click", function () {
+    ensureAudio();
+    check();
+  });
+  document.getElementById("reset").addEventListener("click", reset);
+
+  render();
+})();
+</script>
+</body>
+</html>

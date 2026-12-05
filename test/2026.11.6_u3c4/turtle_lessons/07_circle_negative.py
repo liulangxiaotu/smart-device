@@ -3,3 +3,5 @@ import turtle
 
 turtle.circle(100, -180)    # 反方向画半圆
 turtle.done()
+
+print('探索完成')

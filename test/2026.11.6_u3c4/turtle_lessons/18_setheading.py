@@ -3,3 +3,5 @@ import turtle
 
 turtle.setheading(225)  # 朝向左下方
 turtle.done()
+
+print('探索完成')

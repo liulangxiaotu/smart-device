@@ -26,3 +26,5 @@ for y in (-200, -100, 100, 200):
 
 turtle.hideturtle()
 turtle.done()
+
+print('探索完成')

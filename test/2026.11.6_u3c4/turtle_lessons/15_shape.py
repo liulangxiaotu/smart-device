@@ -4,3 +4,5 @@ import turtle
 
 turtle.shape('turtle')  # 变成小海龟
 turtle.done()
+
+print('探索完成')

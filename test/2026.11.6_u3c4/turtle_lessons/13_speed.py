@@ -4,3 +4,5 @@ import turtle
 turtle.speed(0)         # 最快
 turtle.circle(100)
 turtle.done()
+
+print('探索完成')

@@ -4,3 +4,5 @@ import turtle
 turtle.forward(100)
 turtle.hideturtle()
 turtle.done()
+
+print('探索完成')

@@ -2,3 +2,5 @@
 import turtle
 
 turtle.done()
+
+print('探索完成')

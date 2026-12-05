@@ -4,3 +4,5 @@ import turtle
 turtle.pencolor('red')
 turtle.forward(100)
 turtle.done()           # 保持窗口显示
+
+print('探索完成')

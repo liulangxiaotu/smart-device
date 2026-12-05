@@ -4,3 +4,5 @@ import turtle
 
 turtle.setup(500, 400, 400, 100)
 turtle.done()           # 保持窗口显示
+
+print('探索完成')

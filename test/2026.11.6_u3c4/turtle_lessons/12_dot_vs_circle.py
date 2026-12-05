@@ -4,3 +4,5 @@ import turtle
 turtle.dot(50)          # 直径 50 的圆点
 turtle.circle(50)       # 半径 50 的圆（比上面的点大一倍）
 turtle.done()
+
+print('探索完成')

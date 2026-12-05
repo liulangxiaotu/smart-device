@@ -3,3 +3,5 @@ import turtle
 
 turtle.bgcolor('red')
 turtle.done()           # 保持窗口显示
+
+print('探索完成')

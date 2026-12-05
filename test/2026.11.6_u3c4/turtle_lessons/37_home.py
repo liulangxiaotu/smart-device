@@ -4,3 +4,5 @@ import turtle
 turtle.goto(200, 100)   # 先走到 (200, 100)
 turtle.home()           # 回原点，朝向右边
 turtle.done()
+
+print('探索完成')

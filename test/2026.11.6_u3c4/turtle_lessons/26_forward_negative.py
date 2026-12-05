@@ -3,3 +3,5 @@ import turtle
 
 turtle.forward(-100)    # 参数为负 = 后退 100
 turtle.done()
+
+print('探索完成')

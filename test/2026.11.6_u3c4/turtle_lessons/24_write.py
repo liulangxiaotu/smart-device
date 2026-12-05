@@ -7,3 +7,5 @@ turtle.write('Hello World!',            # 文字内容
              align='left',              # 左对齐
              font=('Arial', 36, 'normal'))  # 字体样式
 turtle.done()
+
+print('探索完成')

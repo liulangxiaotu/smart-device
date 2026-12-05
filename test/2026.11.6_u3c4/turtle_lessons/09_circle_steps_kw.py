@@ -3,3 +3,5 @@ import turtle
 
 turtle.circle(100, steps=6) # 正六边形
 turtle.done()
+
+print('探索完成')

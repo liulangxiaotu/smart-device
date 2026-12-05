@@ -8,3 +8,5 @@ turtle.pendown()        # 落笔
 turtle.left(90)         # 左转 90 度
 turtle.forward(100)     # 这段才会画出线
 turtle.done()
+
+print('探索完成')

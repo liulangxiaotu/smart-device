@@ -3,3 +3,5 @@ import turtle
 
 turtle.circle(100, 360, 5)  # 半径 100 的正五边形
 turtle.done()
+
+print('探索完成')

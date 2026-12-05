@@ -22,6 +22,19 @@
                 "isDefault": true
             },
             "detail": "调试器生成的任务。"
+        },
+        {
+            "label": "在浏览器打开当前文件",
+            "type": "shell",
+            "command": "open",
+            "args": [
+                "${file}"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            }
         }
     ],
     "version": "2.0.0"
