@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成 turtle 用的「漂浮绿岛」地图背景，输出 bg.gif（800x600，和 12_18_1714.py 的 setup(800, 600) 配套）。
+"""生成 turtle 用的「漂浮绿岛」地图背景，输出 bg.gif（900x650，和 12_18_1714.py 的 setup(900, 650, 0, 0) 配套）。
 
 只依赖 Pillow：
     pip install pillow
@@ -17,7 +17,9 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 # ---------------------------------------------------------------- 画布参数
-W, H = 800, 600
+W, H = 900, 650          # 输出尺寸：和 turtle.setup(900, 650, 0, 0) 配套
+DW, DH = 800, 600        # 设计稿坐标：下面的坐标都按 800x600 写，绘制时按比例放大
+SX, SY = W / DW, H / DH
 SS = 2                   # 2 倍超采样，最后缩回 1 倍，边缘更干净
 CW, CH = W * SS, H * SS
 SEED = 20261218
@@ -27,12 +29,12 @@ OUT = Path(__file__).with_name("bg.gif")
 
 # ---------------------------------------------------------------- 基础工具
 def sc(v):
-    """1x 坐标 / 长度 -> 超采样画布上的像素。"""
-    return v * SS
+    """设计稿上的长度 -> 超采样画布上的像素。"""
+    return v * SS * SX
 
 
 def spp(pts):
-    return [(x * SS, y * SS) for x, y in pts]
+    return [(x * SX * SS, y * SY * SS) for x, y in pts]
 
 
 def blank():
@@ -138,11 +140,11 @@ def local_to_world(spec, lx, ly):
 def fill_blob_gradient(base, pts, c1, c2, angle=45, alpha=255):
     xs = [p[0] for p in pts]
     ys = [p[1] for p in pts]
-    x0, y0 = max(0, int(min(xs) * SS) - 2), max(0, int(min(ys) * SS) - 2)
-    x1, y1 = min(CW, int(max(xs) * SS) + 3), min(CH, int(max(ys) * SS) + 3)
+    x0, y0 = max(0, int(min(xs) * SX * SS) - 2), max(0, int(min(ys) * SY * SS) - 2)
+    x1, y1 = min(CW, int(max(xs) * SX * SS) + 3), min(CH, int(max(ys) * SY * SS) + 3)
     w, h = max(1, x1 - x0), max(1, y1 - y0)
     mask = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(mask).polygon([(x * SS - x0, y * SS - y0) for x, y in pts], fill=255)
+    ImageDraw.Draw(mask).polygon([(x * SX * SS - x0, y * SY * SS - y0) for x, y in pts], fill=255)
     grad = gradient_image(w, h, c1, c2, angle).convert("RGBA")
     if alpha < 255:
         grad.putalpha(alpha)
